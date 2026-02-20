@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Competencias TIC y mediáticas del profesorado — Modelo AMI‑TIC (COMPROMETIC)</title>
+  <style>
+    :root{
+      --bg: #0b0f14;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.085);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --faint: rgba(255,255,255,.55);
+      --brand: #b21f2d;       /* guiño a Comunicar */
+      --brand2:#22c1a6;       /* verde‑azulado */
+      --brand3:#9d7bff;       /* violeta suave */
+      --warn:#ffcc66;
+      --ok:#7bd88f;
+      --shadow: 0 18px 55px rgba(0,0,0,.55);
+      --radius: 22px;
+      --max: 1100px;
+      --grid: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 900px at 15% 10%, rgba(178,31,45,.35), transparent 60%),
+        radial-gradient(900px 700px at 85% 20%, rgba(34,193,166,.25), transparent 55%),
+        radial-gradient(850px 650px at 65% 85%, rgba(157,123,255,.22), transparent 55%),
+        linear-gradient(180deg, #0b0f14, #070a0e 60%, #05070a);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit}
+
+    /* Layout */
+    .wrap{max-width:var(--max); margin:0 auto; padding:32px 18px 64px;}
+    header{
+      position:relative;
+      padding:26px 18px 18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px; border-radius:999px;
+      background: rgba(0,0,0,.28);
+      border:1px solid rgba(255,255,255,.14);
+      font-family: var(--mono);
+      font-size:12px;
+      letter-spacing:.2px;
+      color: var(--muted);
+      white-space:nowrap;
+    }
+    .dot{width:10px;height:10px;border-radius:50%;background:var(--brand2); box-shadow:0 0 0 6px rgba(34,193,166,.10)}
+
+    .title{
+      margin:14px 0 6px;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height:1.05;
+      letter-spacing:-.02em;
+    }
+    .subtitle{
+      margin:0;
+      color: var(--muted);
+      font-size: clamp(14px, 1.65vw, 18px);
+      line-height:1.5;
+      max-width: 72ch;
+    }
+
+    .heroGrid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .card{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      border-radius: var(--radius);
+      padding:16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.32);
+    }
+
+    .kpis{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
+    .kpi{
+      padding:12px;
+      background: rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      min-height: 88px;
+    }
+    .kpi b{display:block; font-size: 22px; letter-spacing:-.01em}
+    .kpi span{display:block; margin-top:6px; color:var(--muted); font-size:13px; line-height:1.35}
+    .kpi small{display:block; margin-top:8px; color:var(--faint); font-family:var(--mono); font-size:11px}
+
+    /* Narrative */
+    .section{margin-top:18px}
+    .section h2{
+      margin:0 0 10px;
+      font-size: clamp(20px, 2.6vw, 28px);
+      letter-spacing:-.01em;
+    }
+    .section p{margin:0; color:var(--muted); line-height:1.6}
+
+    /* Tabs */
+    .tabs{margin-top:14px;}
+    .tabBar{
+      display:flex; flex-wrap:wrap; gap:8px;
+      padding:10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .tabBtn{
+      appearance:none; border:0; cursor:pointer;
+      padding:10px 12px;
+      border-radius:999px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 650;
+      letter-spacing:.1px;
+      transition: transform .12s ease, background .12s ease, color .12s ease;
+    }
+    .tabBtn:hover{transform: translateY(-1px); color: var(--text); background: rgba(255,255,255,.06)}
+    .tabBtn[aria-selected="true"]{
+      background: linear-gradient(180deg, rgba(178,31,45,.22), rgba(178,31,45,.10));
+      border:1px solid rgba(178,31,45,.35);
+      color: var(--text);
+    }
+    .tabPanel{display:none; margin-top:12px;}
+    .tabPanel.active{display:block;}
+
+    .grid2{display:grid; grid-template-columns: 1fr 1fr; gap:14px; align-items: stretch;}
+
+    /* Charts */
+    .chartWrap{
+      position:relative;
+      height: 320px;
+      padding:14px;
+      border-radius: var(--radius);
+      background: rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+    }
+    .chartTitle{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:8px;}
+    .chartTitle b{font-size:14px}
+    .chartTitle span{font-family:var(--mono); color:var(--faint); font-size:11px}
+
+    .legend{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; color:var(--muted); font-size:12px}
+    .pill{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10)}
+    .sw{width:10px;height:10px;border-radius:3px; background: var(--brand2)}
+    .sw.b{background: var(--brand)}
+
+    .tooltip{
+      position:absolute; inset:auto auto 12px 12px;
+      padding:10px 12px;
+      border-radius: 14px;
+      background: rgba(0,0,0,.55);
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 35px rgba(0,0,0,.35);
+      max-width: 48ch;
+      pointer-events:none;
+      opacity:0;
+      transform: translateY(6px);
+      transition: opacity .12s ease, transform .12s ease;
+    }
+    .tooltip.show{opacity:1; transform: translateY(0)}
+    .tooltip b{display:block; font-size:12px; margin-bottom:4px}
+    .tooltip div{font-family:var(--mono); font-size:11px; color: var(--muted)}
+
+    /* COMPROMETIC diagram */
+    .svgCard{padding:14px; background: rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.12); border-radius: var(--radius); overflow:hidden}
+    .hint{margin-top:10px; color:var(--faint); font-size:12px}
+    .hint kbd{font-family:var(--mono); font-size:11px; padding:3px 7px; border-radius:10px; border:1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06)}
+
+    .callout{
+      padding:14px;
+      background: linear-gradient(180deg, rgba(34,193,166,.10), rgba(255,255,255,.04));
+      border:1px solid rgba(34,193,166,.22);
+      border-radius: var(--radius);
+    }
+    .callout b{display:block; font-size:14px; margin-bottom:6px}
+    .callout p{margin:0; color:var(--muted)}
+
+    /* Accordion */
+    details{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      border-radius: 18px;
+      padding:12px 14px;
+      box-shadow: 0 10px 28px rgba(0,0,0,.28);
+    }
+    details + details{margin-top:10px}
+    summary{cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px}
+    summary::-webkit-details-marker{display:none}
+    summary b{font-size:14px}
+    summary span{color:var(--muted); font-size:13px}
+    .chev{width:12px;height:12px; border-right:2px solid rgba(255,255,255,.6); border-bottom:2px solid rgba(255,255,255,.6); transform: rotate(45deg); transition: transform .14s ease}
+    details[open] .chev{transform: rotate(225deg)}
+    .detailBody{margin-top:10px; color:var(--muted); line-height:1.6}
+
+    /* Footer */
+    footer{margin-top:22px; padding:18px; border-radius: var(--radius); border:1px solid rgba(255,255,255,.10); background: rgba(0,0,0,.22)}
+    footer .apa{font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.6}
+
+    /* Responsive */
+    @media (max-width: 880px){
+      .heroGrid{grid-template-columns: 1fr;}
+      .kpis{grid-template-columns: 1fr 1fr;}
+      .grid2{grid-template-columns: 1fr;}
+      .chartWrap{height: 300px}
+    }
+    @media (max-width: 520px){
+      .kpis{grid-template-columns: 1fr;}
+      .tabBar{border-radius: 18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="topbar">
+        <div class="badge"><span class="dot"></span> Evidencia + diseño • Una sola vista • Responsive</div>
+        <div class="badge" title="Fuente: Comunicar (nº 70, 2022)">Comunicar • 2022 • DOI: 10.3916/C70-2022-02</div>
+      </div>
+
+      <h1 class="title">Competencias TIC y mediáticas del profesorado<br/>y la convergencia AMI‑TIC</h1>
+      <p class="subtitle">
+        El estudio analiza cómo docentes y futuros docentes perciben <b>su nivel</b> en competencias de TIC y de Alfabetización Mediática e Informacional (AMI),
+        y <b>qué importancia</b> les dan en su formación. La idea central: <b>la formación no debería ir “por carriles separados”</b>.
+        Se propone un modelo integrado: <b>COMPROMETIC</b>.
+      </p>
+
+      <div class="heroGrid">
+        <div class="card">
+          <div class="kpis">
+            <div class="kpi">
+              <b>402</b>
+              <span>participantes (docentes + futuros docentes)</span>
+              <small>Recogida: dic‑2020 → feb‑2021</small>
+            </div>
+            <div class="kpi">
+              <b>Brecha</b>
+              <span>el nivel autopercibido es <b>siempre</b> menor que la importancia atribuida</span>
+              <small>Escala 0–3</small>
+            </div>
+            <div class="kpi">
+              <b>AMI &gt; TIC</b>
+              <span>se valora más la competencia crítica‑mediática que la instrumental</span>
+              <small>Implica cambio de paradigma</small>
+            </div>
+          </div>
+          <div style="margin-top:12px" class="callout">
+            <b>Lectura rápida (tesis del artículo)</b>
+            <p>
+              La educación digital necesita <b>convergencia</b>: integrar la dimensión tecnológica (uso didáctico de TIC)
+              con la dimensión mediática‑informacional (ética, análisis crítico, derechos, desinformación).
+              Formar “solo en herramientas” deja fuera la ciudadanía crítica.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+            <div>
+              <b style="display:block; font-size:14px;">¿Quién participa?</b>
+              <div style="color:var(--muted); line-height:1.6; margin-top:6px">
+                <div><span style="color:var(--faint); font-family:var(--mono)">Género</span> · 72,2% mujeres · 27,8% hombres</div>
+                <div><span style="color:var(--faint); font-family:var(--mono)">Edad</span> · media 39,8 · DT 15,4</div>
+                <div><span style="color:var(--faint); font-family:var(--mono)">Etapas</span> · Infantil 10,1% · Primaria 33,6% · Secundaria 13,5% · Univ. 33%</div>
+              </div>
+            </div>
+            <div class="badge" title="Diseño transversal exploratorio">Cuantitativo • descriptivo + correlacional</div>
+          </div>
+
+          <div style="margin-top:12px; padding:14px; border-radius:18px; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.12)">
+            <b style="display:block; font-size:14px;">Dato‑clave de aceptación</b>
+            <p style="margin:8px 0 0; color:var(--muted); line-height:1.6">
+              El 77,1% se muestra <b>bastante</b> (49,3%) o <b>muy</b> (27,8%) partidario de
+              “plantear la trascendencia ética y social de las TIC cuando se utilicen en el aula como recurso didáctico”.
+            </p>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <div class="pill"><span class="sw b"></span><span>Importancia</span></div>
+            <div class="pill"><span class="sw"></span><span>Competencia autopercibida</span></div>
+            <div class="pill" style="border-color: rgba(255,204,102,.22); background: rgba(255,204,102,.08)"><span style="width:10px;height:10px;border-radius:3px;background:var(--warn)"></span><span>Brecha = necesidad formativa</span></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>Narrativa visual</h2>
+      <p>
+        En esta landing, el artículo se cuenta como una historia: <b>problema → evidencias → implicaciones → propuesta</b>.
+        Usa pestañas para moverte por la evidencia y un diagrama interactivo para explorar el modelo COMPROMETIC.
+      </p>
+
+      <div class="tabs" id="tabs">
+        <div class="tabBar" role="tablist" aria-label="Secciones">
+          <button class="tabBtn" role="tab" aria-selected="true" aria-controls="p1" id="t1">1) Problema</button>
+          <button class="tabBtn" role="tab" aria-selected="false" aria-controls="p2" id="t2">2) Evidencias</button>
+          <button class="tabBtn" role="tab" aria-selected="false" aria-controls="p3" id="t3">3) Implicaciones</button>
+          <button class="tabBtn" role="tab" aria-selected="false" aria-controls="p4" id="t4">4) Solución: COMPROMETIC</button>
+        </div>
+
+        <!-- PROBLEMA -->
+        <div class="tabPanel active" id="p1" role="tabpanel" aria-labelledby="t1">
+          <div class="grid2">
+            <div class="card">
+              <h3 style="margin:0 0 8px; font-size:16px">El punto de partida</h3>
+              <p style="margin:0; color:var(--muted); line-height:1.6">
+                La escuela incorpora tecnologías, pero con frecuencia la formación docente enfatiza el <b>dominio instrumental</b>
+                y deja en segundo plano las competencias <b>socio‑comunicativas, éticas y críticas</b>.
+                En un contexto de postverdad, redes sociales, macrodatos y (cada vez más) IA, esto resulta insuficiente.
+              </p>
+              <div style="margin-top:12px; display:grid; gap:10px">
+                <div class="callout">
+                  <b>La tensión central</b>
+                  <p>Innovación tecnológica ≠ innovación educativa. Integrar herramientas sin educar sobre medios puede ampliar riesgos (desinformación, manipulación, privacidad).</p>
+                </div>
+                <div class="callout" style="border-color: rgba(178,31,45,.22); background: linear-gradient(180deg, rgba(178,31,45,.12), rgba(255,255,255,.04))">
+                  <b>La pregunta del estudio</b>
+                  <p>¿Qué nivel creen tener los docentes en competencias TIC y AMI, y cuánto valoran esas competencias en su formación?</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin:0 0 8px; font-size:16px">Qué mide el cuestionario</h3>
+              <p style="margin:0; color:var(--muted); line-height:1.6">
+                Instrumento basado en propuestas de la UNESCO: se pide, para cada competencia, <b>nivel autopercibido</b>
+                (nada/algo/bastante/mucho) y <b>importancia</b> para la formación.
+              </p>
+              <div style="margin-top:12px; padding:14px; border-radius:18px; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.12)">
+                <b style="display:block; font-size:13px;">Dos dimensiones</b>
+                <ul style="margin:8px 0 0; padding-left:18px; color:var(--muted); line-height:1.65">
+                  <li><b>TIC</b>: integración curricular, enseñanza‑aprendizaje, evaluación, REA, redes, big data, gestión escolar…</li>
+                  <li><b>AMI</b>: derechos e información, análisis crítico de medios, selección de fuentes, huella digital, ética, producción multimedia para ciudadanía democrática…</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EVIDENCIAS -->
+        <div class="tabPanel" id="p2" role="tabpanel" aria-labelledby="t2">
+          <div class="grid2">
+            <div class="chartWrap" id="chartA">
+              <div class="chartTitle"><b>Brecha promedio: competencia vs importancia</b><span>Tabla 2 (0–3)</span></div>
+              <svg viewBox="0 0 600 260" width="100%" height="100%" aria-label="Barras comparativas" role="img"></svg>
+              <div class="legend">
+                <span class="pill"><span class="sw"></span>Competencia autopercibida</span>
+                <span class="pill"><span class="sw b"></span>Importancia</span>
+              </div>
+              <div class="tooltip" id="tipA"><b></b><div></div></div>
+            </div>
+
+            <div class="chartWrap" id="chartB">
+              <div class="chartTitle"><b>Top‑10: lo que más importa… y dónde duele</b><span>Figura 3 (aprox.)</span></div>
+              <svg viewBox="0 0 600 260" width="100%" height="100%" aria-label="Top 10" role="img"></svg>
+              <div class="legend">
+                <span class="pill"><span class="sw"></span>Competencia autopercibida</span>
+                <span class="pill"><span class="sw b"></span>Importancia</span>
+                <span class="pill" style="border-color: rgba(255,204,102,.22); background: rgba(255,204,102,.08)">hover para detalle</span>
+              </div>
+              <div class="tooltip" id="tipB"><b></b><div></div></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <h3 style="margin:0 0 8px; font-size:16px">Lectura de las evidencias</h3>
+            <div class="grid2" style="gap:12px">
+              <div style="padding:14px; border-radius:18px; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.12)">
+                <b style="display:block; font-size:13px">1) Competencia baja</b>
+                <p style="margin:8px 0 0; color:var(--muted); line-height:1.6">
+                  En TIC y AMI, el profesorado se siente <b>insuficientemente formado</b>.
+                  Se perciben especialmente débiles en gestión escolar, big data (TIC) y en producción multimedia cívica,
+                  impacto medioambiental y huella/rastro digital (AMI).
+                </p>
+              </div>
+              <div style="padding:14px; border-radius:18px; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.12)">
+                <b style="display:block; font-size:13px">2) Importancia alta</b>
+                <p style="margin:8px 0 0; color:var(--muted); line-height:1.6">
+                  En todos los ítems, la <b>importancia</b> supera al nivel autopercibido.
+                  Además, se asigna mayor importancia a <b>AMI</b> que a <b>TIC</b>, cuestionando la priorización histórica
+                  de la formación tecnológica/didáctica sobre la mediática.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IMPLICACIONES -->
+        <div class="tabPanel" id="p3" role="tabpanel" aria-labelledby="t3">
+          <div class="grid2">
+            <div class="card">
+              <h3 style="margin:0 0 8px; font-size:16px">Qué implica para la formación docente</h3>
+              <p style="margin:0; color:var(--muted); line-height:1.6">
+                Si el profesorado reclama más AMI que TIC, formar solo en herramientas puede generar una paradoja:
+                docentes “capaces de usar” tecnologías sin condiciones para <b>educar sobre</b> su impacto social.
+              </p>
+              <div style="margin-top:12px; display:grid; gap:10px">
+                <details open>
+                  <summary><div><b>Diseño curricular</b><span> de “asignatura suelta” a enfoque transversal</span></div><i class="chev"></i></summary>
+                  <div class="detailBody">
+                    Integrar TIC y AMI como competencia profesional: uso didáctico + alfabetización crítica.
+                    Esto apunta a combinar práctica (planificación, evaluación, REA) con reflexión (ética, derechos, desinformación).
+                  </div>
+                </details>
+                <details>
+                  <summary><div><b>Política educativa</b><span> converger marcos y organismos</span></div><i class="chev"></i></summary>
+                  <div class="detailBody">
+                    El artículo advierte una separación artificial entre capacitación TIC y educación mediática.
+                    La convergencia pide coordinación institucional y evaluación compartida de competencias.
+                  </div>
+                </details>
+                <details>
+                  <summary><div><b>Práctica de aula</b><span> tecnología con consecuencia</span></div><i class="chev"></i></summary>
+                  <div class="detailBody">
+                    Cuando se usan TIC como recurso didáctico, conviene plantear su trascendencia ética y social:
+                    privacidad, huella digital, veracidad de fuentes, efectos de redes en salud, y ciudadanía democrática.
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin:0 0 8px; font-size:16px">Pistas prácticas (convertidas en checklist)</h3>
+              <p style="margin:0; color:var(--muted); line-height:1.6">
+                Un modo operativo de “convergencia” es diseñar secuencias donde cada decisión tecnológica
+                tenga un espejo mediático‑crítico.
+              </p>
+              <div style="margin-top:12px; display:grid; gap:10px">
+                <div class="callout">
+                  <b>Antes (planificación)</b>
+                  <p>¿Qué medio/plataforma? ¿Qué datos recoge? ¿Qué sesgos puede inducir? ¿Qué derecho(s) están en juego?</p>
+                </div>
+                <div class="callout" style="border-color: rgba(157,123,255,.22); background: linear-gradient(180deg, rgba(157,123,255,.12), rgba(255,255,255,.04))">
+                  <b>Durante (actividad)</b>
+                  <p>Triangulación de fuentes, lectura crítica de mensajes, creación responsable (licencias/REA), y debate ético situado.</p>
+                </div>
+                <div class="callout" style="border-color: rgba(255,204,102,.22); background: linear-gradient(180deg, rgba(255,204,102,.12), rgba(255,255,255,.04))">
+                  <b>Después (evaluación)</b>
+                  <p>¿Qué aprendieron sobre el contenido… y sobre el medio? ¿Qué evidencias muestran pensamiento crítico y competencia digital?</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SOLUCIÓN -->
+        <div class="tabPanel" id="p4" role="tabpanel" aria-labelledby="t4">
+          <div class="grid2">
+            <div class="svgCard">
+              <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px">
+                <b style="font-size:14px">Modelo COMPROMETIC (interpretación interactiva)</b>
+                <span style="font-family:var(--mono); color:var(--faint); font-size:11px">hover / tap sobre segmentos</span>
+              </div>
+
+              <!-- Diagrama tipo "donut" inspirado en la Figura 4 (no es una copia exacta) -->
+              <svg id="comprometic" viewBox="0 0 520 360" width="100%" height="auto" role="img" aria-label="Modelo COMPROMETIC">
+                <defs>
+                  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".45"/>
+                  </filter>
+                </defs>
+
+                <rect x="0" y="0" width="520" height="360" rx="18" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.10)"/>
+
+                <!-- Anillo exterior: competencias profesionales -->
+                <g transform="translate(260 180)" filter="url(#soft)">
+                  <circle r="130" fill="rgba(0,0,0,.35)" stroke="rgba(255,255,255,.16)" stroke-width="2"/>
+
+                  <!-- 5 gajos -->
+                  <path class="seg" data-title="Tecnológica" data-desc="Uso competente de herramientas, plataformas y recursos digitales en educación." d="M0,-130 A130,130 0 0,1 123,-41 L76,-25 A80,80 0 0,0 0,-80 Z" fill="rgba(34,193,166,.26)" stroke="rgba(255,255,255,.12)"/>
+                  <path class="seg" data-title="Didáctica" data-desc="Planificación, evaluación e integración curricular de TIC (para aprender y enseñar)." d="M123,-41 A130,130 0 0,1 76,106 L47,65 A80,80 0 0,0 76,-25 Z" fill="rgba(178,31,45,.26)" stroke="rgba(255,255,255,.12)"/>
+                  <path class="seg" data-title="Educativa" data-desc="Finalidades educativas: ciudadanía, participación, comunicación y aprendizaje a lo largo de la vida." d="M76,106 A130,130 0 0,1 -76,106 L-47,65 A80,80 0 0,0 47,65 Z" fill="rgba(157,123,255,.26)" stroke="rgba(255,255,255,.12)"/>
+                  <path class="seg" data-title="Axiológica" data-desc="Valores, ética, derechos, responsabilidad, sostenibilidad: la dimensión normativa del uso tecnológico." d="M-76,106 A130,130 0 0,1 -123,-41 L-76,-25 A80,80 0 0,0 -47,65 Z" fill="rgba(255,204,102,.22)" stroke="rgba(255,255,255,.12)"/>
+                  <path class="seg" data-title="Gestora" data-desc="Gestión escolar y organizativa: coordinación, recursos, datos y procesos en el centro." d="M-123,-41 A130,130 0 0,1 0,-130 L0,-80 A80,80 0 0,0 -76,-25 Z" fill="rgba(123,216,143,.22)" stroke="rgba(255,255,255,.12)"/>
+
+                  <!-- Anillo interior: alfabetizaciones básicas -->
+                  <circle r="80" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+
+                  <path class="seg" data-title="Alfabetización mediática" data-desc="Comprender e interpretar mensajes mediáticos; analizar valores, agendas y representaciones." d="M0,-80 A80,80 0 0,1 69,-40 L0,0 Z" fill="rgba(178,31,45,.25)" stroke="rgba(255,255,255,.10)"/>
+                  <path class="seg" data-title="Alfabetización informacional" data-desc="Buscar, seleccionar y evaluar fuentes; veracidad y calidad de la información." d="M69,-40 A80,80 0 0,1 69,40 L0,0 Z" fill="rgba(34,193,166,.22)" stroke="rgba(255,255,255,.10)"/>
+                  <path class="seg" data-title="Alfabetización digital" data-desc="Uso crítico y seguro de entornos digitales: huella, privacidad, participación y bienestar." d="M69,40 A80,80 0 0,1 0,80 L0,0 Z" fill="rgba(157,123,255,.22)" stroke="rgba(255,255,255,.10)"/>
+                  <path class="seg" data-title="Alfabetización audiovisual" data-desc="Lenguaje audiovisual: lectura/producción de narrativas visuales y multimodales." d="M0,80 A80,80 0 0,1 -69,40 L0,0 Z" fill="rgba(255,204,102,.22)" stroke="rgba(255,255,255,.10)"/>
+                  <path class="seg" data-title="Alfabetización informática" data-desc="Bases técnicas (lógica, datos, sistemas) para comprender y tomar decisiones informadas." d="M-69,40 A80,80 0 0,1 -69,-40 L0,0 Z" fill="rgba(123,216,143,.18)" stroke="rgba(255,255,255,.10)"/>
+                  <path class="seg" data-title="(Cierre) Integración" data-desc="En el modelo, estas alfabetizaciones confluyen en una multialfabetización para la ciudadanía crítica." d="M-69,-40 A80,80 0 0,1 0,-80 L0,0 Z" fill="rgba(255,255,255,.10)" stroke="rgba(255,255,255,.10)"/>
+
+                  <!-- Núcleo -->
+                  <circle r="34" fill="rgba(0,0,0,.55)" stroke="rgba(255,255,255,.16)" />
+                  <text x="0" y="-2" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.92)" font-family="var(--mono)" style="letter-spacing:.18em">COMPRO</text>
+                  <text x="0" y="12" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.92)" font-family="var(--mono)" style="letter-spacing:.18em">METIC</text>
+
+                  <!-- Labels -->
+                  <text x="0" y="-160" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.78)" font-family="var(--mono)">COMPETENCIAS PROFESIONALES</text>
+                  <text x="0" y="155" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.78)" font-family="var(--mono)">COMPETENCIAS DEL PROFESORADO EN MEDIOS Y TIC</text>
+                </g>
+              </svg>
+
+              <div class="tooltip" id="tipC" style="position:relative; inset:auto; margin-top:10px; opacity:1; transform:none; pointer-events:auto">
+                <b>Explora el modelo</b>
+                <div>Pasa el cursor (o toca) sobre cada segmento para ver su función dentro de COMPROMETIC.</div>
+              </div>
+
+              <div class="hint">Tip: usa <kbd>Tab</kbd> para navegar por las pestañas (accesibilidad).</div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin:0 0 8px; font-size:16px">¿Qué propone exactamente COMPROMETIC?</h3>
+              <p style="margin:0; color:var(--muted); line-height:1.6">
+                El artículo lo define como un modelo global basado en <b>doble convergencia</b>:
+              </p>
+              <div style="margin-top:12px; display:grid; gap:10px">
+                <div class="callout">
+                  <b>Convergencia 1 · Alfabetizaciones → Competencias básicas</b>
+                  <p>
+                    Integrar alfabetización mediática, informacional, digital, audiovisual e informática en una
+                    <b>multialfabetización</b> que sostenga la ciudadanía crítica.
+                  </p>
+                </div>
+                <div class="callout" style="border-color: rgba(178,31,45,.22); background: linear-gradient(180deg, rgba(178,31,45,.12), rgba(255,255,255,.04))">
+                  <b>Convergencia 2 · Básicas + Profesionales</b>
+                  <p>
+                    Unir esa base común (como personas/ciudadanía) con la capacitación específica docente:
+                    tecnológica, didáctica, educativa, axiológica y gestora.
+                  </p>
+                </div>
+                <div style="padding:14px; border-radius:18px; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.12)">
+                  <b style="display:block; font-size:13px">Mensaje final</b>
+                  <p style="margin:8px 0 0; color:var(--muted); line-height:1.6">
+                    Diseñar enseñanza con tecnologías <b>sin educar sobre los medios</b> no responde a las demandas del profesorado
+                    ni a la complejidad de la sociedad digital. La formación docente debe moverse de la tecnología educativa
+                    hacia una educación mediática integrada.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+        <div>
+          <b style="display:block; font-size:14px; margin-bottom:6px">Cómo citar (APA 7ª)</b>
+          <div class="apa">
+            Gutiérrez-Martín, A., Pinedo-González, R., &amp; Gil-Puente, C. (2022). <i>Competencias TIC y mediáticas del profesorado. Convergencia hacia un modelo integrado AMI-TIC</i>. <i>Comunicar</i>, 70, 21–33. https://doi.org/10.3916/C70-2022-02
+          </div>
+        </div>
+        <div class="badge">Hecho para: lectura clara • jerarquía visual • interacción</div>
+      </div>
+      <p style="margin:12px 0 0; color:var(--faint); font-size:12px; line-height:1.6">
+        Nota: los gráficos “Top‑10” se han reconstruido para divulgación a partir de la Figura 3 (valores aproximados por escala visual).
+        Los promedios de TIC/AMI e importancias proceden de la Tabla 2.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // ---------------- Tabs ----------------
+    (function(){
+      const tabs = document.querySelector('#tabs');
+      if(!tabs) return;
+      const btns = Array.from(tabs.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(tabs.querySelectorAll('[role="tabpanel"]'));
+
+      function activate(idx){
+        btns.forEach((b,i)=>{
+          b.setAttribute('aria-selected', i===idx ? 'true':'false');
+        });
+        panels.forEach((p,i)=>p.classList.toggle('active', i===idx));
+      }
+
+      btns.forEach((b,idx)=>{
+        b.addEventListener('click', ()=>activate(idx));
+        b.addEventListener('keydown', (e)=>{
+          if(e.key==='ArrowRight' || e.key==='ArrowLeft'){
+            e.preventDefault();
+            const dir = e.key==='ArrowRight' ? 1 : -1;
+            const next = (idx + dir + btns.length) % btns.length;
+            btns[next].focus();
+            activate(next);
+          }
+        });
+      });
+    })();
+
+    // ---------------- Simple SVG bar chart helper ----------------
+    function drawGroupedBars({rootId, data, max=3, titleA='Competencia', titleB='Importancia', tipId}){
+      const root = document.getElementById(rootId);
+      if(!root) return;
+      const svg = root.querySelector('svg');
+      const tip = document.getElementById(tipId);
+      const W = 600, H = 260;
+      const pad = {l: 210, r: 18, t: 16, b: 26};
+      const plotW = W - pad.l - pad.r;
+      const plotH = H - pad.t - pad.b;
+
+      svg.innerHTML = '';
+
+      // background grid
+      const grid = document.createElementNS('http://www.w3.org/2000/svg','g');
+      for(let i=0;i<=max;i+=0.5){
+        const y = pad.t + plotH * (1 - i/max);
+        const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+        line.setAttribute('x1', pad.l);
+        line.setAttribute('x2', W-pad.r);
+        line.setAttribute('y1', y);
+        line.setAttribute('y2', y);
+        line.setAttribute('stroke', 'rgba(255,255,255,.08)');
+        line.setAttribute('stroke-width', '1');
+        grid.appendChild(line);
+
+        if(i % 1 === 0){
+          const tx = document.createElementNS('http://www.w3.org/2000/svg','text');
+          tx.setAttribute('x', pad.l - 8);
+          tx.setAttribute('y', y + 4);
+          tx.setAttribute('text-anchor','end');
+          tx.setAttribute('font-size','11');
+          tx.setAttribute('fill','rgba(255,255,255,.55)');
+          tx.setAttribute('font-family','ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace');
+          tx.textContent = i.toFixed(0);
+          grid.appendChild(tx);
+        }
+      }
+      svg.appendChild(grid);
+
+      const barH = 18;
+      const gapY = 9;
+      const groupGap = 10;
+      const totalH = data.length * (barH*2 + gapY) + (data.length-1)*groupGap;
+      const startY = pad.t + Math.max(0, (plotH - totalH)/2);
+
+      function xFor(v){ return pad.l + (v/max) * plotW; }
+
+      data.forEach((d, i)=>{
+        const y0 = startY + i*(barH*2 + gapY + groupGap);
+
+        // label
+        const lab = document.createElementNS('http://www.w3.org/2000/svg','text');
+        lab.setAttribute('x', 16);
+        lab.setAttribute('y', y0 + barH + 2);
+        lab.setAttribute('font-size','12');
+        lab.setAttribute('fill','rgba(255,255,255,.78)');
+        lab.setAttribute('font-weight','600');
+        lab.textContent = d.label;
+        svg.appendChild(lab);
+
+        // bar A
+        const rectA = document.createElementNS('http://www.w3.org/2000/svg','rect');
+        rectA.setAttribute('x', pad.l);
+        rectA.setAttribute('y', y0);
+        rectA.setAttribute('height', barH);
+        rectA.setAttribute('rx', 6);
+        rectA.setAttribute('width', Math.max(2, xFor(d.a) - pad.l));
+        rectA.setAttribute('fill', 'rgba(34,193,166,.75)');
+        rectA.setAttribute('stroke','rgba(255,255,255,.10)');
+        rectA.style.cursor='help';
+
+        // bar B
+        const rectB = document.createElementNS('http://www.w3.org/2000/svg','rect');
+        rectB.setAttribute('x', pad.l);
+        rectB.setAttribute('y', y0 + barH + gapY);
+        rectB.setAttribute('height', barH);
+        rectB.setAttribute('rx', 6);
+        rectB.setAttribute('width', Math.max(2, xFor(d.b) - pad.l));
+        rectB.setAttribute('fill', 'rgba(178,31,45,.78)');
+        rectB.setAttribute('stroke','rgba(255,255,255,.10)');
+        rectB.style.cursor='help';
+
+        // values
+        const vA = document.createElementNS('http://www.w3.org/2000/svg','text');
+        vA.setAttribute('x', xFor(d.a) + 6);
+        vA.setAttribute('y', y0 + 13);
+        vA.setAttribute('font-size','11');
+        vA.setAttribute('fill','rgba(255,255,255,.70)');
+        vA.setAttribute('font-family','ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace');
+        vA.textContent = d.a.toFixed(2);
+
+        const vB = document.createElementNS('http://www.w3.org/2000/svg','text');
+        vB.setAttribute('x', xFor(d.b) + 6);
+        vB.setAttribute('y', y0 + barH + gapY + 13);
+        vB.setAttribute('font-size','11');
+        vB.setAttribute('fill','rgba(255,255,255,.70)');
+        vB.setAttribute('font-family','ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace');
+        vB.textContent = d.b.toFixed(2);
+
+        svg.appendChild(rectA);
+        svg.appendChild(rectB);
+        svg.appendChild(vA);
+        svg.appendChild(vB);
+
+        function showTip(evt){
+          if(!tip) return;
+          const gap = (d.b - d.a);
+          tip.querySelector('b').textContent = d.label;
+          tip.querySelector('div').textContent = `${titleA}: ${d.a.toFixed(2)} • ${titleB}: ${d.b.toFixed(2)} • Brecha: ${gap.toFixed(2)} (escala 0–${max})`;
+          tip.classList.add('show');
+        }
+        function hideTip(){ tip && tip.classList.remove('show'); }
+
+        [rectA, rectB].forEach(el=>{
+          el.addEventListener('mousemove', showTip);
+          el.addEventListener('mouseenter', showTip);
+          el.addEventListener('mouseleave', hideTip);
+          el.addEventListener('touchstart', (e)=>{ showTip(e); setTimeout(hideTip, 2400); }, {passive:true});
+        });
+      });
+    }
+
+    // Chart A (Tabla 2: medias)
+    drawGroupedBars({
+      rootId:'chartA',
+      tipId:'tipA',
+      data:[
+        {label:'TIC (promedio)', a:1.70, b:2.10},
+        {label:'AMI (promedio)', a:1.80, b:2.55},
+      ],
+      max:3,
+      titleA:'Competencia autopercibida',
+      titleB:'Importancia'
+    });
+
+    // Chart B (Figura 3: valores aproximados por lectura visual)
+    drawGroupedBars({
+      rootId:'chartB',
+      tipId:'tipB',
+      data:[
+        {label:'AMI · Ética en tecnología educativa', a:1.80, b:2.60},
+        {label:'AMI · Fuentes y búsquedas avanzadas', a:2.05, b:2.55},
+        {label:'AMI · Análisis crítico de medios', a:1.75, b:2.55},
+        {label:'TIC · Aprendizaje permanente/compartido', a:1.85, b:2.55},
+        {label:'AMI · Valores y contenido de medios', a:2.00, b:2.55},
+        {label:'AMI · Veracidad de fuentes', a:1.85, b:2.60},
+        {label:'TIC · Conseguir/crear REA', a:1.60, b:2.55},
+        {label:'AMI · Efectos negativos de redes', a:1.70, b:2.55},
+        {label:'TIC · Uso en aula según normativa', a:2.00, b:2.60},
+        {label:'AMI · Medios/info como derechos', a:2.55, b:2.70},
+      ],
+      max:3,
+      titleA:'Competencia autopercibida',
+      titleB:'Importancia'
+    });
+
+    // ---------------- COMPROMETIC hover/tap ----------------
+    (function(){
+      const svg = document.getElementById('comprometic');
+      const tip = document.getElementById('tipC');
+      if(!svg || !tip) return;
+
+      const segs = Array.from(svg.querySelectorAll('.seg'));
+      segs.forEach(s=>{
+        s.style.transition = 'transform .12s ease, filter .12s ease, opacity .12s ease';
+        s.style.transformOrigin = '260px 180px';
+        s.style.cursor='pointer';
+
+        function setMsg(){
+          const title = s.getAttribute('data-title') || 'Segmento';
+          const desc = s.getAttribute('data-desc') || '';
+          tip.querySelector('b').textContent = title;
+          tip.querySelector('div').textContent = desc;
+        }
+
+        s.addEventListener('mouseenter', ()=>{
+          segs.forEach(x=>x.style.opacity = x===s ? '1' : '.55');
+          s.style.transform = 'scale(1.02)';
+          setMsg();
+        });
+        s.addEventListener('mouseleave', ()=>{
+          segs.forEach(x=>x.style.opacity = '1');
+          s.style.transform = 'scale(1)';
+          tip.querySelector('b').textContent = 'Explora el modelo';
+          tip.querySelector('div').textContent = 'Pasa el cursor (o toca) sobre cada segmento para ver su función dentro de COMPROMETIC.';
+        });
+
+        // tap for mobile
+        s.addEventListener('click', ()=>{
+          setMsg();
+          segs.forEach(x=>x.style.opacity = x===s ? '1' : '.55');
+          s.style.transform = 'scale(1.02)';
+          setTimeout(()=>{
+            segs.forEach(x=>x.style.opacity = '1');
+            s.style.transform = 'scale(1)';
+          }, 2200);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
